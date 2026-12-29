@@ -2,9 +2,23 @@
 let menuIcon = document.querySelector('#menu-icon');
 let navbar = document.querySelector('.navbar');
 
+function enableKeyboard(control, name) {
+    control.setAttribute('role', 'button');
+    control.setAttribute('aria-label', name);
+    control.tabIndex = 0;
+    control.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            if (!event.repeat) control.click();
+        }
+    });
+}
+
+enableKeyboard(menuIcon, 'Navigation menu');
+menuIcon.setAttribute('aria-expanded', 'false');
 menuIcon.onclick = () => {
     menuIcon.classList.toggle('bx-x');
-    navbar.classList.toggle('active');
+    menuIcon.setAttribute('aria-expanded', String(navbar.classList.toggle('active')));
 };
 
 
@@ -37,6 +51,7 @@ header.classList.toggle('sticky', window.scrollY > 100);
 /*========== remove menu icon navbar when click navbar link (scroll) ==========*/
 menuIcon.classList.remove('bx-x');
 navbar.classList.remove('active');
+menuIcon.setAttribute('aria-expanded', 'false');
 
 };
 
@@ -61,9 +76,11 @@ var swiper = new Swiper(".mySwiper", {
 /*========== dark light mode ==========*/
 let darkModeIcon = document.querySelector('#darkMode-icon');
 
+enableKeyboard(darkModeIcon, 'Dark mode');
+darkModeIcon.setAttribute('aria-pressed', String(document.body.classList.contains('dark-mode')));
 darkModeIcon.onclick = () => {
     darkModeIcon.classList.toggle('bx-sun');
-    document.body.classList.toggle('dark-mode');
+    darkModeIcon.setAttribute('aria-pressed', String(document.body.classList.toggle('dark-mode')));
 };
 
 
