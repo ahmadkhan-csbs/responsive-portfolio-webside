@@ -6,7 +6,6 @@
     box-sizing: border-box;
     text-decoration: none;
     border: none;
-    outline: none;
     scroll-behavior: smooth;
     font-family: 'Poppins', sans-serif;
 }
@@ -938,4 +937,10 @@ span {
 }
 img {
     border-radius: 20px;
+}
+/* Keep keyboard focus visible over both panels and image backgrounds. */
+:focus-visible {
+    outline: 3px solid var(--text-color);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--bg-color);
 }
