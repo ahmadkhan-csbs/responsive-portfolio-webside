@@ -1,39 +1,24 @@
+# Ahmad Khan · Responsive portfolio
 
-💼 Responsive Portfolio Website
+An HTML, CSS and JavaScript portfolio with a theme switch, keyboard navigation and a gallery of six live projects. The contact form opens an email draft for the visitor to review.
 
-This is a personal portfolio website built using **HTML**, **CSS**, and **JavaScript**, designed to be fully responsive across all devices. It showcases my skills, projects, contact information, and hobbies in a clean, modern layout.
+[Current portfolio](https://ahmad-portfolio-ten-psi.vercel.app/) · [GitHub profile](https://github.com/ahmadkhan-csbs)
 
-✨ Features
+![Portfolio in dark mode](docs/preview.jpg)
 
-- Fully responsive design (mobile + desktop friendly)
-- Clean and modern UI
-- Sections: Home, About, Skills, Projects, Contact
-- Social media links (LinkedIn, GitHub, etc.)
-- Light and dark mode support
-- Smooth scroll and animations
-- Guitar playing hobby mentioned in About section 🎸
+## Run locally
 
-🔧 Tech Stack
+From the repository root, start a static server.
 
-- HTML5  
-- CSS3  
-- JavaScript  
-- Boxicons (for icons)
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-📸 Live Preview
+Open <http://127.0.0.1:8000/>. No build step is required.
 
-[🔗 View Website](http://127.0.0.1:5500/index.html#) <!-- replace with your actual portfolio link -->
+## Source guide
 
-📂 Folder Structure
-├── index.html
-├── style.css
-├── script.js
-├── images/
-└── README.md
-
-
-📬 Connect with me
-
-- GitHub: [mdahmadkhan-620](https://github.com/mdahmadkhan-620)
-- LinkedIn: [Ahmad Khan](https://linkedin.com/in/ahmad-khan-9a8429284)
-
+- [index.html](index.html) contains the page content, project links and email form.
+- [css/style.css](css/style.css) controls layout, themes and keyboard focus.
+- [js/script.js](js/script.js) handles navigation, theme switching and optional scroll effects.
+- [images](images) holds the portrait and project screenshots.
