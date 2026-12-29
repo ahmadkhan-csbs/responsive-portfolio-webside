@@ -258,18 +258,34 @@ It’s hard to believe he’s just a beginner. His dedication, creativity, and h
     <section class="contact" id="contact">
         <h2 class="heading">Contact <span>Me!</span></h2>
 
-        <form action="#">
+        <form id="contact-form">
             <div class="input-box">
-                <input type="text" placeholder="Full Name">
-                <input type="email" placeholder="Email Address">
+                <input type="text" id="sender-name" autocomplete="name" aria-label="Full name" placeholder="Full Name" required>
+                <input type="email" id="reply-email" autocomplete="email" aria-label="Email address" placeholder="Email Address" required>
             </div>
             <div class="input-box">
-                <input type="number" placeholder="Mobile Number">
-                <input type="text" placeholder="Email Subject">
+                <input type="tel" id="phone" autocomplete="tel" aria-label="Mobile number (optional)" placeholder="Mobile Number (optional)">
+                <input type="text" id="subject" aria-label="Email subject" placeholder="Email Subject" required>
             </div>
-            <textarea name="" id="" cols="30" rows="10" placeholder="Your Message"></textarea>
-            <input type="submit" value="Send Message" class="btn">
+            <textarea id="message" cols="30" rows="10" aria-label="Your message" placeholder="Your Message" required></textarea>
+            <p style="font-size:1.5rem">Review and send the draft in your email app, or email ahmadkhan.csbs@gmail.com directly.</p>
+            <input type="submit" value="Open Email Draft" class="btn" disabled>
         </form>
+        <script>
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', event => {
+                event.preventDefault();
+                const field = id => document.getElementById(id).value.trim();
+                const phone = field('phone');
+                const body = [
+                    field('message'), '', field('sender-name'), field('reply-email'),
+                    ...(phone ? [phone] : [])
+                ].join('\r\n');
+                window.location.href = 'mailto:ahmadkhan.csbs@gmail.com?subject=' +
+                    encodeURIComponent(field('subject')) + '&body=' + encodeURIComponent(body);
+            });
+            contactForm.querySelector('[type="submit"]').disabled = false;
+        </script>
     </section>
 
     <!-- footer design -->
