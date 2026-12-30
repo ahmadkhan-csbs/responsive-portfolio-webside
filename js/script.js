@@ -75,10 +75,26 @@ closeMenu();
 let darkModeIcon = document.querySelector('#darkMode-icon');
 
 enableKeyboard(darkModeIcon, 'Dark mode');
-darkModeIcon.setAttribute('aria-pressed', String(document.body.classList.contains('dark-mode')));
+function applyTheme(dark) {
+    document.body.classList.toggle('dark-mode', dark);
+    darkModeIcon.classList.toggle('bx-sun', dark);
+    darkModeIcon.classList.toggle('bx-moon', !dark);
+    darkModeIcon.setAttribute('aria-pressed', String(dark));
+}
+
+let dark = document.body.classList.contains('dark-mode');
+try {
+    const saved = localStorage.getItem('portfolio-color-mode');
+    if (saved === 'dark' || saved === 'light') dark = saved === 'dark';
+} catch { /* Storage is optional. */ }
+applyTheme(dark);
+
 darkModeIcon.onclick = () => {
-    darkModeIcon.classList.toggle('bx-sun');
-    darkModeIcon.setAttribute('aria-pressed', String(document.body.classList.toggle('dark-mode')));
+    const next = !document.body.classList.contains('dark-mode');
+    applyTheme(next);
+    try {
+        localStorage.setItem('portfolio-color-mode', next ? 'dark' : 'light');
+    } catch { /* Keep the current tab usable. */ }
 };
 
 
