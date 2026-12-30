@@ -33,10 +33,14 @@ document.addEventListener('keydown', event => {
     }
 });
 
-menuIcon.onclick = () => {
+menuIcon.onclick = event => {
     menuIcon.classList.toggle('bx-x');
-    menuIcon.setAttribute('aria-expanded', String(navbar.classList.toggle('active')));
+    const open = navbar.classList.toggle('active');
+    menuIcon.setAttribute('aria-expanded', String(open));
+    if (open && event.detail === 0) navbar.querySelector('a')?.focus();
 };
+
+window.matchMedia('(max-width: 768px)').addEventListener('change', closeMenu);
 
 
 /*========== scroll sections active link ==========*/
@@ -52,8 +56,7 @@ window.onscroll = () => {
 
         if(top >= offset && top < offset + height) {
             navLinks.forEach(links => {
-                links.classList.remove('active');
-                document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
+                links.classList.toggle('active', links.hash === '#' + id);
             });
         };
     });
@@ -65,8 +68,8 @@ let header = document.querySelector('.header');
 header.classList.toggle('sticky', window.scrollY > 100);
 
 
-/*========== remove menu icon navbar when click navbar link (scroll) ==========*/
-closeMenu();
+// Keyboard focus can scroll the page on small screens.
+if (!navbar.contains(document.activeElement)) closeMenu();
 
 };
 
