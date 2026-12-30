@@ -16,6 +16,23 @@ function enableKeyboard(control, name) {
 
 enableKeyboard(menuIcon, 'Navigation menu');
 menuIcon.setAttribute('aria-expanded', 'false');
+function closeMenu() {
+    menuIcon.classList.remove('bx-x');
+    navbar.classList.remove('active');
+    menuIcon.setAttribute('aria-expanded', 'false');
+}
+
+document.addEventListener('click', event => {
+    if (!menuIcon.contains(event.target) &&
+        (!navbar.contains(event.target) || event.target.closest('a'))) closeMenu();
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navbar.classList.contains('active')) {
+        closeMenu();
+        menuIcon.focus();
+    }
+});
+
 menuIcon.onclick = () => {
     menuIcon.classList.toggle('bx-x');
     menuIcon.setAttribute('aria-expanded', String(navbar.classList.toggle('active')));
@@ -49,9 +66,7 @@ header.classList.toggle('sticky', window.scrollY > 100);
 
 
 /*========== remove menu icon navbar when click navbar link (scroll) ==========*/
-menuIcon.classList.remove('bx-x');
-navbar.classList.remove('active');
-menuIcon.setAttribute('aria-expanded', 'false');
+closeMenu();
 
 };
 
