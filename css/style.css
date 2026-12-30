@@ -939,6 +939,14 @@ span {
 img {
     border-radius: 20px;
 }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
 /* Keep keyboard focus visible over both panels and image backgrounds. */
 :focus-visible {
     outline: 3px solid var(--text-color);
