@@ -235,9 +235,19 @@ It’s hard to believe he’s just a beginner. His dedication, creativity, and h
         </form>
         <script>
             const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('input', event => {
+                event.target.setCustomValidity('');
+            });
             contactForm.addEventListener('submit', event => {
                 event.preventDefault();
                 const field = id => document.getElementById(id).value.trim();
+                for (const input of contactForm.querySelectorAll('[required]')) {
+                    if (!input.value.trim()) {
+                        input.setCustomValidity('Please enter a value other than spaces.');
+                        input.reportValidity();
+                        return;
+                    }
+                }
                 const phone = field('phone');
                 const body = [
                     field('message'), '', field('sender-name'), field('reply-email'),
