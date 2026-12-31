@@ -95,6 +95,36 @@ body {
     opacity: .7;
 }
 
+#menu-icon, #darkMode-icon {
+    background: transparent;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.header button svg {
+    display: block;
+    margin: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.header button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+#darkMode-icon[aria-pressed="true"] .moon,
+#darkMode-icon[aria-pressed="false"] .sun,
+#menu-icon[aria-expanded="true"] .bars,
+#menu-icon[aria-expanded="false"] .close {
+    display: none;
+}
+
 #darkMode-icon {
     font-size: 2.4rem;
     color: var(--white-color);
@@ -732,8 +762,7 @@ span {
     }
 
     #darkMode-icon {
-        position: absolute;
-        right: 7rem;
+        position: static;
         font-size: 2.6rem;
         color: var(--text-color);
         margin-bottom: .1rem;
@@ -887,9 +916,6 @@ span {
         font-size: 50%;
     }
 
-    #darkMode-icon {
-        right: 6rem;
-    }
 
     .home .profession-box .profession:nth-child(1) {
         transform: rotate(-90deg) translate(-110px, -220px);

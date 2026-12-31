@@ -2,22 +2,7 @@
 let menuIcon = document.querySelector('#menu-icon');
 let navbar = document.querySelector('.navbar');
 
-function enableKeyboard(control, name) {
-    control.setAttribute('role', 'button');
-    control.setAttribute('aria-label', name);
-    control.tabIndex = 0;
-    control.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            if (!event.repeat) control.click();
-        }
-    });
-}
-
-enableKeyboard(menuIcon, 'Navigation menu');
-menuIcon.setAttribute('aria-expanded', 'false');
 function closeMenu() {
-    menuIcon.classList.remove('bx-x');
     navbar.classList.remove('active');
     menuIcon.setAttribute('aria-expanded', 'false');
 }
@@ -34,7 +19,6 @@ document.addEventListener('keydown', event => {
 });
 
 menuIcon.onclick = event => {
-    menuIcon.classList.toggle('bx-x');
     const open = navbar.classList.toggle('active');
     menuIcon.setAttribute('aria-expanded', String(open));
     if (open && event.detail === 0) navbar.querySelector('a')?.focus();
@@ -77,11 +61,8 @@ if (!navbar.contains(document.activeElement)) closeMenu();
 /*========== dark light mode ==========*/
 let darkModeIcon = document.querySelector('#darkMode-icon');
 
-enableKeyboard(darkModeIcon, 'Dark mode');
 function applyTheme(dark) {
     document.body.classList.toggle('dark-mode', dark);
-    darkModeIcon.classList.toggle('bx-sun', dark);
-    darkModeIcon.classList.toggle('bx-moon', !dark);
     darkModeIcon.setAttribute('aria-pressed', String(dark));
 }
 

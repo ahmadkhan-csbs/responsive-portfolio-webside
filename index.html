@@ -28,9 +28,22 @@
             <a href="#contact">Contact</a>
         </nav>
 
-        <div class="bx bx-moon" id="darkMode-icon"></div>
+        <button type="button" id="darkMode-icon" aria-label="Dark mode" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+                <g class="sun">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+                </g>
+            </svg>
+        </button>
 
-        <div class="bx bx-menu" id="menu-icon" aria-controls="main-navigation"></div>
+        <button type="button" id="menu-icon" aria-label="Navigation menu" aria-controls="main-navigation" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                <path class="bars" d="M3 5h18M3 12h18M3 19h18"/>
+                <path class="close" d="M5 5l14 14M19 5 5 19"/>
+            </svg>
+        </button>
     </header>
 
     <!-- home section design -->
