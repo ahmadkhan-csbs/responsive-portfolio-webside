@@ -4,7 +4,7 @@ A portfolio built with HTML, CSS and vanilla JavaScript. It includes keyboard na
 
 **[Find an issue with OpenStart](https://ahmadkhan-csbs.github.io/Open-Source-First-Contribution-Finder/) · [Take the Orbit tour](https://orbit-lake-nu.vercel.app/#tour)**
 
-[Current portfolio](https://ahmad-portfolio-ten-psi.vercel.app/) · [GitHub profile](https://github.com/ahmadkhan-csbs)
+[Live demo of this repository](https://portfolioahmadcse.netlify.app/) · [Current portfolio](https://ahmad-portfolio-ten-psi.vercel.app/) · [GitHub profile](https://github.com/ahmadkhan-csbs)
 
 ![Portfolio in dark mode](docs/preview.jpg)
 
